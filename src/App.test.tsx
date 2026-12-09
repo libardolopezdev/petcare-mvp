@@ -20,7 +20,7 @@ describe('Rutas', () => {
   it.each([
     ['/buscar', 'Buscar servicios'],
     ['/proveedor/andres-rojas', 'Detalle del proveedor'],
-    ['/reservar/andres-rojas', 'Solicitar reserva'],
+    ['/reservar/andres-rojas', 'Reservar con Andrés Rojas'],
     ['/reservas', 'Mis reservas'],
     ['/no-existe', 'Página no encontrada'],
   ])('la ruta %s muestra "%s"', (ruta, titulo) => {
