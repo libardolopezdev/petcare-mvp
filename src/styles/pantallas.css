@@ -286,3 +286,7 @@
 #reserva .franja {
     width: auto;
 }
+/* El chip de estado dentro de un ticket no se estira a todo el ancho */
+.ticket__datos .chip {
+    align-self: flex-start;
+}
