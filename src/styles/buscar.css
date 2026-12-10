@@ -165,3 +165,30 @@
     box-sizing: border-box;
   }
 }
+
+.busqueda__disponibilidad {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.busqueda__disponibilidad input {
+  width: 17px;
+  height: 17px;
+  accent-color: #2d7957;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.busqueda__horario {
+  color: #2d7957;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.busqueda__horario--ocupado {
+  color: #b45309;
+}

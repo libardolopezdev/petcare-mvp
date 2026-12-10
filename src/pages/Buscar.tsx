@@ -4,9 +4,14 @@ import { Link } from 'react-router-dom'
 import type { Categoria } from '../types'
 import {
   listarProveedores,
+  listarFranjas,
   NOMBRES_CATEGORIA,
 } from '../services/proveedoresService'
-import { formatearPrecio } from '../services/formato'
+import {
+  formatearPrecio,
+  formatearFecha,
+} from '../services/formato'
+import { franjaOcupada } from '../services/reservasService'
 import '../styles/buscar.css'
 
 const CATEGORIAS: (Categoria | 'todas')[] = [
@@ -17,6 +22,16 @@ const CATEGORIAS: (Categoria | 'todas')[] = [
   'guarderia',
 ]
 
+function obtenerProximaFranja(proveedorId: string) {
+  return listarFranjas(proveedorId)
+    .filter((franja) => !franjaOcupada(franja.id))
+    .sort((a, b) =>
+      `${a.fecha}T${a.hora}`.localeCompare(
+        `${b.fecha}T${b.hora}`
+      )
+    )[0]
+}
+
 export function Buscar() {
   const [texto, setTexto] = useState('')
   const [categoria, setCategoria] =
@@ -24,6 +39,7 @@ export function Buscar() {
   const [barrio, setBarrio] = useState('')
   const [precioMaximo, setPrecioMaximo] = useState(100000)
   const [valoracion, setValoracion] = useState(0)
+  const [soloDisponibles, setSoloDisponibles] = useState(false)
 
   const barrios = [
     ...new Set(listarProveedores().map((p) => p.barrio)),
@@ -34,11 +50,13 @@ export function Buscar() {
     categoria,
   }).filter((proveedor) => {
     return (
-      (barrio === '' || proveedor.barrio === barrio) &&
-      proveedor.precio <= precioMaximo &&
-      proveedor.calificacion >= valoracion
+        (barrio === '' || proveedor.barrio === barrio) &&
+        proveedor.precio <= precioMaximo &&
+        proveedor.calificacion >= valoracion &&
+        (!soloDisponibles ||
+        obtenerProximaFranja(proveedor.id) !== undefined)
     )
-  })
+    })
 
   function limpiarFiltros() {
     setTexto('')
@@ -46,7 +64,8 @@ export function Buscar() {
     setBarrio('')
     setPrecioMaximo(100000)
     setValoracion(0)
-  }
+    setSoloDisponibles(false)
+    }
 
   return (
     <section className="busqueda">
@@ -155,6 +174,20 @@ export function Buscar() {
               <option value={4.8}>4.8 estrellas o más</option>
             </select>
           </div>
+          <div className="busqueda__campo">
+            <label>Disponibilidad</label>
+
+            <label className="busqueda__disponibilidad">
+                <input
+                type="checkbox"
+                checked={soloDisponibles}
+                onChange={(e) =>
+                    setSoloDisponibles(e.target.checked)
+                }
+                />
+                Solo horarios disponibles
+            </label>
+            </div>
         </aside>
 
         <div className="busqueda__resultados">
@@ -184,7 +217,10 @@ export function Buscar() {
               </button>
             </div>
           ) : (
-            proveedores.map((proveedor) => (
+            proveedores.map((proveedor) => {
+                const proximaFranja = obtenerProximaFranja(proveedor.id)
+
+                return (
               <article
                 className="tarjeta-proveedor"
                 key={proveedor.id}
@@ -214,10 +250,23 @@ export function Buscar() {
 
                   <p>
                     <strong>
-                      {formatearPrecio(proveedor.precio)}
+                        {formatearPrecio(proveedor.precio)}
                     </strong>
-                  </p>
-                </div>
+                    </p>
+
+                    {proximaFranja ? (
+                    <p className="busqueda__horario">
+                        Próximo horario libre:{' '}
+                        {formatearFecha(proximaFranja.fecha)}
+                        {' · '}
+                        {proximaFranja.hora}
+                    </p>
+                    ) : (
+                    <p className="busqueda__horario busqueda__horario--ocupado">
+                        Sin horarios disponibles
+                    </p>
+                    )}
+                    </div>
 
                 <Link
                   className="boton boton--principal"
@@ -226,7 +275,8 @@ export function Buscar() {
                   Ver horarios
                 </Link>
               </article>
-            ))
+                )
+            })
           )}
         </div>
       </div>
