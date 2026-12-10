@@ -4,6 +4,7 @@ import { PaginaPendiente } from './components/PaginaPendiente'
 import { Inicio } from './pages/Inicio'
 import { MisReservas } from './pages/MisReservas'
 import { Reservar } from './pages/Reservar'
+import { Buscar } from './pages/Buscar'
 
 // Rutas del flujo del propietario (HU003 y HU001).
 export function AppRoutes() {
@@ -11,7 +12,7 @@ export function AppRoutes() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Inicio />} />
-        <Route path="buscar" element={<PaginaPendiente titulo="Buscar servicios" responsable="Miguel" />} />
+        <Route path="buscar" element={<Buscar />} />
         <Route path="proveedor/:id" element={<PaginaPendiente titulo="Detalle del proveedor" responsable="Miguel" />} />
         <Route path="reservar/:id" element={<Reservar />} />
         <Route path="reservas" element={<MisReservas />} />
