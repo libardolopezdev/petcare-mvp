@@ -49,6 +49,32 @@ src/
 └── main.tsx      punto de entrada
 ```
 
+## Arquitectura
+
+Es una aplicación solo de front. Se separó por capas para que cada parte tenga una sola responsabilidad y se pueda probar por aparte:
+
+```
+pages  →  hooks  →  services  →  localStorage
+  ↓
+components
+```
+
+- **services**: es la única capa que lee y guarda datos. Hoy usa `localStorage` y datos de prueba; si más adelante hay una API, solo cambia esta capa.
+- **hooks**: `useReservas` junta cada reserva con su proveedor, horario y mascota para que las pantallas no repitan esa lógica.
+- **components**: piezas que se reutilizan (barra de navegación, selector de horarios, chip de estado, aviso).
+- **pages**: cada pantalla del flujo arma los componentes y llama a los servicios.
+
+## Pruebas
+
+| Tipo | Qué se prueba | Archivos |
+|---|---|---|
+| Unitarias | Cada función de los servicios y del formato (filtros, validaciones de la reserva, precios y horas) | `src/services/*.test.ts` |
+| Componentes | Cada componente y pantalla por separado, con Testing Library | `src/components/*.test.tsx`, `src/pages/*.test.tsx`, `src/hooks/*.test.tsx` |
+| Integración | El proceso completo: solicitar una reserva y verla en Mis reservas, y que el horario quede ocupado | `src/test/integracion/` |
+| Usabilidad | Pruebas con usuarios sobre el sitio publicado | En el documento de la actividad |
+
+Las pruebas siguen la estructura `describe` y arrange, act, assert. Con `npm run coverage` se genera el reporte en la carpeta `coverage/` (abrir `coverage/index.html`). La cobertura mínima configurada es 85 %; hoy está por encima del 95 %.
+
 ## Ramas
 
 - `main`: versión estable, la que se despliega en Vercel.
