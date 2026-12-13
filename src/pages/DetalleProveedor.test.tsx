@@ -33,6 +33,21 @@ afterEach(() => {
 })
 
 describe('Detalle del proveedor (HU003)', () => {
+  it('pasa el horario elegido al formulario de reserva', async () => {
+    // Arrange
+    const usuario = userEvent.setup()
+    renderizar()
+
+    // Act
+    await usuario.click(screen.getByRole('button', { name: '9:00 a. m.' }))
+
+    // Assert
+    expect(screen.getByRole('link', { name: 'Solicitar reserva' })).toHaveAttribute(
+      'href',
+      '/reservar/andres-rojas?franja=andres-rojas-2026-12-19-09:00',
+    )
+  })
+
   it('muestra correctamente la información del proveedor', () => {
     renderizar()
 

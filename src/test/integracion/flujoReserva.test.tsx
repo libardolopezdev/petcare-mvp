@@ -50,3 +50,31 @@ describe('Integración: solicitar una reserva (HU001)', () => {
     expect(screen.getByRole('button', { name: '3:00 p. m., ocupado' })).toBeDisabled()
   })
 })
+
+describe('Integración: de la búsqueda a la reserva (HU003 y HU001)', () => {
+  it('busca un paseador, elige horario en el detalle y la reserva queda pendiente', async () => {
+    // Arrange
+    const usuario = userEvent.setup()
+    renderizarApp('/buscar')
+
+    // Act: buscar y abrir el detalle
+    const tarjeta = screen.getByRole('heading', { name: 'Andrés Rojas' }).closest('article')!
+    await usuario.click(within(tarjeta).getByRole('link', { name: 'Ver horarios' }))
+
+    // Act: elegir el horario en el detalle y pasar al formulario
+    await usuario.click(screen.getByRole('button', { name: '9:00 a. m.' }))
+    await usuario.click(screen.getByRole('link', { name: 'Solicitar reserva' }))
+
+    // Assert: el horario elegido sigue seleccionado
+    expect(screen.getByRole('heading', { name: 'Reservar con Andrés Rojas' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '9:00 a. m.' })).toHaveAttribute('aria-pressed', 'true')
+
+    // Act: elegir la mascota y enviar
+    await usuario.selectOptions(screen.getByLabelText('Mascota'), 'luna')
+    await usuario.click(screen.getByRole('button', { name: 'Solicitar reserva' }))
+
+    // Assert: la reserva aparece en Mis reservas
+    expect(screen.getByRole('heading', { name: 'Mis reservas' })).toBeInTheDocument()
+    expect(screen.getByText(/9:00 a\. m\. · Luna/)).toBeInTheDocument()
+  })
+})
