@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { SelectorFranjas } from '../components/SelectorFranjas'
 import { formatearFecha, formatearPrecio } from '../services/formato'
 import { listarFranjas, obtenerProveedor } from '../services/proveedoresService'
@@ -14,9 +14,16 @@ import {
 export function Reservar() {
   const { id = '' } = useParams()
   const navigate = useNavigate()
+  const [parametros] = useSearchParams()
   const proveedor = obtenerProveedor(id)
   const [mascotaId, setMascotaId] = useState('')
-  const [franjaId, setFranjaId] = useState('')
+  // Si viene del detalle con un horario elegido, se conserva cuando es de este
+  // proveedor y sigue libre.
+  const [franjaId, setFranjaId] = useState(() => {
+    const elegida = parametros.get('franja') ?? ''
+    const valida = listarFranjas(id).some((franja) => franja.id === elegida)
+    return valida && !franjaOcupada(elegida) ? elegida : ''
+  })
   const [error, setError] = useState('')
 
   if (!proveedor) {

@@ -34,4 +34,16 @@ describe('Barra', () => {
     await usuario.click(screen.getByRole('link', { name: 'Mis reservas' }))
     expect(boton).toHaveAttribute('aria-expanded', 'false')
   })
+
+  it('cierra el menú al ir a Inicio o a Buscar servicios', async () => {
+    const usuario = userEvent.setup()
+    renderizar('/reservas')
+    const boton = screen.getByRole('button', { name: /menú/i })
+    await usuario.click(boton)
+    await usuario.click(screen.getByRole('link', { name: 'Buscar servicios' }))
+    expect(boton).toHaveAttribute('aria-expanded', 'false')
+    await usuario.click(boton)
+    await usuario.click(screen.getByRole('link', { name: 'Inicio' }))
+    expect(boton).toHaveAttribute('aria-expanded', 'false')
+  })
 })
