@@ -1,0 +1,188 @@
+
+.detalle {
+  display: grid;
+  gap: 20px;
+}
+
+.detalle__caja {
+  background: #ffffff;
+  border: 1px solid #d6ded8;
+  border-radius: 12px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.detalle__caja h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.detalle__caja h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.detalle__perfil {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.detalle__foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 90px;
+  border-radius: 16px;
+  background: #e0eee6;
+  font-size: 40px;
+  flex-shrink: 0;
+}
+
+.detalle__perfil .detalle__nombre {
+  color: #10392e;
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.detalle__categoria {
+  color: #2d7957;
+  font-weight: 600;
+  margin: 6px 0;
+}
+
+.detalle__descripcion {
+  border-top: 1px solid #e2e8e3;
+  margin-top: 24px;
+  padding-top: 20px;
+}
+
+.detalle__descripcion p {
+  line-height: 1.6;
+  margin: 0;
+}
+
+.detalle__servicio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.detalle__precio {
+  font-size: 24px;
+  color: #2d7957;
+}
+
+.detalle__contador {
+  color: #2d7957;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 12px 0 16px;
+}
+
+.detalle__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.detalle__leyenda span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.detalle__indicador {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+
+.detalle__indicador--libre {
+  background: #ffffff;
+  border: 1px solid #aab9af;
+}
+
+.detalle__indicador--seleccionado {
+  background: #2d7957;
+}
+
+.detalle__indicador--ocupado {
+  background: #dddddd;
+}
+
+.detalle__seleccion {
+  background: #e0eee6;
+  color: #10392e;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 20px;
+  font-weight: 500;
+}
+
+.detalle__acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.detalle__aviso {
+  color: #b45309;
+  background: #fff7ed;
+  padding: 14px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.detalle__vacio {
+  background: #ffffff;
+  border: 1px solid #d6ded8;
+  border-radius: 12px;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.detalle__vacio p {
+  margin: 12px 0 24px;
+}
+
+@media (max-width: 600px) {
+  .detalle__caja {
+    padding: 16px;
+  }
+
+  .detalle__perfil {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .detalle__foto {
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+  }
+
+  .detalle__perfil .detalle__nombre {
+    font-size: 20px;
+  }
+
+  .detalle__servicio {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .detalle__acciones .boton {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
+}
