@@ -167,7 +167,11 @@ export function DetalleProveedor() {
           <div className="detalle__acciones">
             <Link
               className="boton boton--principal"
-              to={`/reservar/${proveedor.id}`}
+              to={
+                franjaSeleccionada
+                  ? `/reservar/${proveedor.id}?franja=${franjaSeleccionada.id}`
+                  : `/reservar/${proveedor.id}`
+              }
             >
               Solicitar reserva
             </Link>
